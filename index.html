@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <script>try{var t=localStorage.getItem('nova:theme');document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:'light');}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVA — интернет-магазин электроники и гаджетов: смартфоны, ноутбуки, наушники, умные часы и аксессуары. Доставка по России за 1–3 дня.">
+  <title>NOVA — интернет-магазин электроники и гаджетов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<main>
+  <!-- Поиск для смартфонов -->
+  <div class="mobile-top">
+    <div class="container">
+      <div class="mobile-search">
+        <form class="search" data-search role="search">
+          <span class="search__icon ic-slot" data-ic="search" data-size="18"></span>
+          <input class="search__input" type="search" name="q" placeholder="Поиск по каталогу..." aria-label="Поиск по каталогу" autocomplete="off">
+          <button class="search__btn" type="submit">Найти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Герой -->
+  <section class="container">
+    <!-- Вариант для компьютера -->
+    <div class="hero hero--desktop">
+      <div class="hero__content">
+        <span class="eyebrow">Новая коллекция 2026</span>
+        <h1>Технологии, которые <span class="grad-text">меняют ритм</span> жизни</h1>
+        <p>Смартфоны, ноутбуки и гаджеты от официальных производителей. Доставка по всей России за 1–3 дня и гарантия на каждый товар.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent btn--lg" href="catalog.html">Перейти в каталог <span class="ic-slot" data-ic="arrow-right" data-size="18"></span></a>
+          <a class="btn btn--ghost btn--lg" href="catalog.html?sale=1">Товары со скидкой</a>
+        </div>
+        <dl class="hero__stats">
+          <div><dt>1–3 дня</dt><dd>доставка по России</dd></div>
+          <div><dt>12 мес.</dt><dd>гарантия на технику</dd></div>
+          <div><dt>4.9 / 5</dt><dd>рейтинг покупателей</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Вариант для смартфона -->
+    <div class="hero-mobile">
+      <span class="eyebrow">Коллекция 2026</span>
+      <h1>Технологии, которые <span class="grad-text">меняют ритм</span> жизни</h1>
+      <p>Гаджеты от официальных производителей. Доставка за 1–3 дня и гарантия 12 месяцев.</p>
+      <div class="hero-mobile__actions">
+        <a class="btn btn--accent btn--block" href="catalog.html">Перейти в каталог</a>
+      </div>
+      <div class="hero-mobile__art" aria-hidden="true">
+        <div class="hero-tile" style="--c1:#5b4bff;--c2:#3b9bff"><span class="ic-slot" data-ic="phone" data-size="38"></span><b>Смартфоны</b></div>
+        <div class="hero-tile" style="--c1:#8b5cf6;--c2:#ec4899"><span class="ic-slot" data-ic="headphones" data-size="46"></span><b>Наушники</b></div>
+        <div class="hero-tile" style="--c1:#06b6d4;--c2:#6366f1"><span class="ic-slot" data-ic="watch" data-size="38"></span><b>Часы</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Категории -->
+  <section class="section container">
+    <div class="section-head">
+      <h2>Категории</h2>
+      <a class="section-head__link" href="catalog.html">Весь каталог <span class="ic-slot" data-ic="arrow-right" data-size="16"></span></a>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- Хиты продаж -->
+  <section class="section container">
+    <div class="section-head">
+      <h2>Хиты продаж</h2>
+      <a class="section-head__link" href="catalog.html?sort=popular">Смотреть все <span class="ic-slot" data-ic="arrow-right" data-size="16"></span></a>
+    </div>
+    <div class="product-row" id="popularRow"></div>
+  </section>
+
+  <!-- Промо-баннеры -->
+  <section class="section container">
+    <div class="promos">
+      <div class="promo-banner" style="--b1:#f43f5e;--b2:#fb923c">
+        <div class="promo-banner__text">
+          <span class="promo-banner__label">Выгода недели</span>
+          <h3>Наушники −17%</h3>
+          <p>Sony WH-1000XM5 с шумоподавлением и звуком Hi-Res.</p>
+          <a class="btn" href="product.html?id=p6">Подробнее</a>
+        </div>
+      </div>
+      <div class="promo-banner" style="--b1:#5b4bff;--b2:#2196f3">
+        <div class="promo-banner__text">
+          <span class="promo-banner__label">Для работы и учёбы</span>
+          <h3>Ноутбуки от 69 990 ₽</h3>
+          <p>Лёгкие, производительные и с автономностью до 18 часов.</p>
+          <a class="btn" href="catalog.html?cat=%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8">Выбрать ноутбук</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Новинки -->
+  <section class="section container">
+    <div class="section-head">
+      <h2>Новинки</h2>
+      <a class="section-head__link" href="catalog.html?new=1">Все новинки <span class="ic-slot" data-ic="arrow-right" data-size="16"></span></a>
+    </div>
+    <div class="product-grid" id="newGrid"></div>
+  </section>
+
+  <!-- Преимущества -->
+  <section class="section container">
+    <div class="benefits">
+      <div class="benefit">
+        <span class="benefit__icon ic-slot" data-ic="truck" data-size="22"></span>
+        <b>Бесплатная доставка</b>
+        <p>При заказе от 5 000 ₽ — по всей России за 1–3 дня.</p>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon ic-slot" data-ic="shield" data-size="22"></span>
+        <b>Гарантия 12 месяцев</b>
+        <p>Только официальные товары с проверкой перед отправкой.</p>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon ic-slot" data-ic="refresh" data-size="22"></span>
+        <b>Обмен и возврат</b>
+        <p>14 дней на возврат без лишних вопросов и бюрократии.</p>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon ic-slot" data-ic="support" data-size="22"></span>
+        <b>Поддержка 7 дней в неделю</b>
+        <p>Поможем с выбором и ответим на вопросы за пару минут.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подписка -->
+  <section class="container">
+    <div class="newsletter">
+      <div>
+        <h2>Скидка 10% на первый заказ</h2>
+        <p>Подпишитесь на рассылку новинок и акций — промокод <b>NOVA10</b> придёт на почту.</p>
+      </div>
+      <form id="subscribeForm" novalidate>
+        <input type="email" name="email" placeholder="Ваш email" aria-label="Email для подписки">
+        <button class="btn btn--accent" type="submit">Подписаться</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js?v=4"></script>
+<script src="js/icons.js?v=4"></script>
+<script src="js/products.js?v=4"></script>
+<script src="js/seed.js?v=4"></script>
+<script src="js/store.js?v=4"></script>
+<script src="js/chrome.js?v=4"></script>
+<script src="js/auth.js?v=4"></script>
+<script src="js/components.js?v=4"></script>
+<script src="js/pages/home.js?v=4"></script>
+</body>
+</html>

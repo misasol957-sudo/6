@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <script>try{var t=localStorage.getItem('nova:theme');document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:'light');}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог интернет-магазина NOVA: смартфоны, ноутбуки, наушники, умные часы, аудио и аксессуары с фильтрами и сортировкой.">
+  <title>Каталог товаров — NOVA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="catalog">
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a><span class="sep">/</span><span id="crumbCurrent">Каталог</span>
+    </nav>
+    <div class="page-head">
+      <h1 id="catalogTitle">Каталог товаров</h1>
+      <p id="catalogSubtitle">Техника и гаджеты для работы, учёбы и отдыха</p>
+    </div>
+
+    <!-- Поиск и кнопка фильтров для смартфонов -->
+    <div class="mobile-search-row">
+      <form class="search" data-search role="search">
+        <span class="search__icon ic-slot" data-ic="search" data-size="18"></span>
+        <input class="search__input" type="search" name="q" id="mobileSearchInput" placeholder="Поиск по каталогу..." aria-label="Поиск по каталогу" autocomplete="off">
+        <button class="search__btn" type="submit">Найти</button>
+      </form>
+      <button class="mobile-filter-btn" type="button" id="openFilters">
+        <span class="ic-slot" data-ic="filter" data-size="18"></span> Фильтры<span id="filterCountBadge"></span>
+      </button>
+    </div>
+
+    <div class="catalog-layout">
+      <!-- Фильтры: на смартфоне — выдвижная панель, на ПК — боковая колонка -->
+      <aside class="filters" id="filters" aria-label="Фильтры">
+        <div class="filters__head">
+          <b>Фильтры</b>
+          <button class="filters__close" type="button" id="closeFilters" aria-label="Закрыть фильтры">
+            <span class="ic-slot" data-ic="close" data-size="20"></span>
+          </button>
+        </div>
+        <div class="filter-group">
+          <h3>Категория</h3>
+          <div class="filter-cats" id="catFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Цена, ₽</h3>
+          <div class="price-inputs">
+            <input type="number" id="priceMin" placeholder="от" min="0" inputmode="numeric" aria-label="Цена от">
+            <span>—</span>
+            <input type="number" id="priceMax" placeholder="до" min="0" inputmode="numeric" aria-label="Цена до">
+          </div>
+        </div>
+        <div class="filter-group">
+          <h3>Дополнительно</h3>
+          <label class="check"><input type="checkbox" id="onlySale"><span>Только со скидкой</span></label>
+          <label class="check"><input type="checkbox" id="onlyNew"><span>Только новинки</span></label>
+          <label class="check"><input type="checkbox" id="onlyFav"><span>В избранном</span></label>
+        </div>
+        <div class="filters__actions">
+          <button class="btn btn--accent" type="button" id="applyFilters">Показать товары</button>
+          <button class="btn btn--ghost" type="button" id="resetFilters">Сбросить</button>
+        </div>
+      </aside>
+      <div class="filters-backdrop" id="filtersBackdrop" hidden></div>
+
+      <div class="catalog-main">
+        <div class="catalog-toolbar">
+          <p class="catalog-count" id="resultCount"></p>
+          <label class="sort">Сортировка:
+            <select id="sortSelect" aria-label="Сортировка товаров">
+              <option value="popular">По популярности</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="rating">По рейтингу</option>
+              <option value="new">Сначала новинки</option>
+            </select>
+          </label>
+        </div>
+        <div class="active-chips" id="activeChips"></div>
+        <div class="product-grid" id="catalogGrid"></div>
+        <div class="empty" id="catalogEmpty" hidden>
+          <span class="empty__icon ic-slot" data-ic="search" data-size="30"></span>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуйте изменить запрос или сбросить фильтры — возможно, нужный товар просто спрятался.</p>
+          <button class="btn btn--accent" type="button" id="emptyReset">Сбросить фильтры</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js?v=4"></script>
+<script src="js/icons.js?v=4"></script>
+<script src="js/products.js?v=4"></script>
+<script src="js/seed.js?v=4"></script>
+<script src="js/store.js?v=4"></script>
+<script src="js/chrome.js?v=4"></script>
+<script src="js/auth.js?v=4"></script>
+<script src="js/components.js?v=4"></script>
+<script src="js/pages/catalog.js?v=4"></script>
+</body>
+</html>
